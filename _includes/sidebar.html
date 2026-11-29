@@ -18,17 +18,35 @@
     </p>
 
     <p class="sidebar-interests">
-      Statistics · Data Science
+      Statistics · Data Science · Research
     </p>
 
   </div>
 
+  <!-- Main Navigation -->
   <nav class="sidebar-nav">
     <a href="{{ '/' | relative_url }}">Home</a>
     <a href="{{ '/research-log/' | relative_url }}">Research Log</a>
     <a href="{{ '/projects/' | relative_url }}">Projects</a>
     <a href="{{ '/reading-notes/' | relative_url }}">Reading Notes</a>
   </nav>
+
+  <!-- Page-specific Navigation -->
+  {% if page.sidebar_links %}
+    <div class="sidebar-extra">
+      <h2 class="sidebar-extra-title">
+        {{ page.sidebar_heading | default: "On This Page" }}
+      </h2>
+
+      <nav class="sidebar-extra-nav">
+        {% for item in page.sidebar_links %}
+          <a href="{{ item.url | relative_url }}">
+            {{ item.title }}
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+  {% endif %}
 
   <div class="sidebar-social">
     <a href="https://github.com/wenyuan14"
