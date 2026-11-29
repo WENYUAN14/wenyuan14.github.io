@@ -1,6 +1,7 @@
 ---
 layout: portfolio
 title: Research Log
+permalink: /research-log/
 ---
 
 This page records my research progress and learning journey.
